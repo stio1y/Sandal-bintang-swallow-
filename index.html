@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swallowed Star | Cek Kultivasi Antar Galaksi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: url(https://cdn.pixabay.com/photo/2016/08/03/06/22/space-1565986_1280.jpg)
+        no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    header h1 {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 30, 0.8);
+      padding: 10px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    }
+
+    nav a {
+      color: #00ffff;
+      text-decoration: none;
+      margin: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(0, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #00ffff;
+      color: #000;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    .container {
+      background: rgba(0, 0, 40, 0.8);
+      width: 350px;
+      margin: 80px auto;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 25px #00ffff;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    button {
+      background: linear-gradient(90deg, #00ffff, #8a2be2);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #aaa;
+      background: rgba(0, 0, 20, 0.9);
+      box-shadow: 0 0 15px #00ffff inset;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cek Kultivasi-Swallowed Star</h1>
+  </header>
+
+  <nav>
+    <a href="#">🏠 Beranda</a>
+    <a href="#">⚔️ Arena Bintang</a>
+    <a href="#">🪐 Peta Alam Semesta</a>
+    <a href="#">👽 Ras & Sekte</a>
+    <a href="#">📖 Buku Alam</a>
+    <a href="#">🌠 Portal Dimensi</a>
+    <a href="#">⚙️ Pengaturan</a>
+  </nav>
+
+  <div class="container">
+    <h2>🚀 Cek Kultivasi Kamu</h2>
+    <form id="cultivationForm">
+      <input type="text" id="nama" placeholder="Nama Kultivator" required>
+      <input type="number" id="umur" placeholder="Umur Dunia Fana" required>
+      <input type="text" id="planet" placeholder="Asal Planet" required>
+      <select id="sekte" required>
+        <option value="">Pilih Sekte</option>
+        <option value="Galactic Flame Sect">Galactic Flame Sect</option>
+        <option value="Nebula Sword Clan">Nebula Sword Clan</option>
+        <option value="Void Shadow Sect">Void Shadow Sect</option>
+      </select>
+      <select id="jalur" required>
+        <option value="">Pilih Jalur Kultivasi</option>
+        <option value="Spiritual Energy">Spiritual Energy</option>
+        <option value="Body Refinement">Body Refinement</option>
+        <option value="Cosmic Law">Cosmic Law</option>
+      </select>
+      <button type="submit">🌠 Cek Kultivasi</button>
+    </form>
+  </div>
+
+  <footer>© 2025 Swallowed Star Cultivation Checker</footer>
+
+  <script>
+    document.getElementById('cultivationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const umur = document.getElementById('umur').value;
+      const planet = document.getElementById('planet').value;
+      const sekte = document.getElementById('sekte').value;
+      const jalur = document.getElementById('jalur').value;
+
+      // random level
+      const levels = [
+        'Student',
+        'Apprentice',
+        'Fighter',
+        'Warrior',
+        'Warlord',
+        'Wargod',
+        'Star Traveller (Planetary Level)',
+        'Star Level (Stellar)',
+        'Universe Level',
+        'Domain Lord',
+        'Sector Lord (World Master)',
+        'Immortal / Undying',
+        'Universe Venerable',
+        'Universe Lord',
+        'Universe Master',
+        'True God',
+        'Void True God',
+        'Chaos Master',
+        'Origin Ancestor'
+      ];
+      const level = levels[Math.floor(Math.random() * levels.length)];
+
+      window.location.href =
+        `result.html?nama=${encodeURIComponent(nama)}&umur=${umur}&planet=${encodeURIComponent(planet)}&sekte=${encodeURIComponent(sekte)}&jalur=${encodeURIComponent(jalur)}&level=${encodeURIComponent(level)}`;
+    });
+  </script>
+</body>
+</html>
